@@ -6,11 +6,7 @@ Read this when designing a comparable sliding joint with a one-time latch. This 
 
 Use this short single-rail joint for one-time sliding assembly with a square retaining shoulder. The dovetail resists face separation; the latch prevents sliding withdrawal. No rated load, insertion force, cycle life or creep resistance is specified. Long rails and multiple-rail assemblies require their own alignment and friction checks.
 
-## Reusable assets
-
-- [Design parameters](../assets/sliding-latch/design-parameters.json): mechanical dimensions.
-
-Use the profiles and dimensions below to construct native editable features. Preserve the contact profiles when adapting the mechanism. CAD and slicer outputs stay in the local project, outside the repository.
+Use the profiles and dimensions below to construct native editable features.
 
 ## Dimensions (mm)
 

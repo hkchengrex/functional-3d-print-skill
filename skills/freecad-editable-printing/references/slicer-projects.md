@@ -2,7 +2,7 @@
 
 Select the slicer from the current request, then conversation history or saved memory. Ask when the preference is unknown or ambiguous. Use the matching workflow below with the installed application's supported interfaces.
 
-Preserve user-specified settings and choose compatible values for the rest. Confirm hardware details when they affect profiles or fine features. Group compatible parts onto plates with sufficient spacing, and use separate projects when nozzle or process differences require them.
+Preserve user-specified settings. Recommend and apply suitable values for unspecified settings using compatible presets and part-specific adjustments; explain consequential choices briefly and proceed with routine ones. Resolve conflicts between requested settings, geometry, and hardware with the user. Ask about installed or available nozzles when detail or profile compatibility depends on them, and establish that a smaller nozzle is available before preparing a project around it. Group compatible parts onto plates with sufficient spacing, and use separate projects when nozzle or process differences require them.
 
 ## Bambu Studio
 
@@ -41,10 +41,8 @@ Use Cura's own project writer or an automation path that preserves the full proj
 
 Sources: [Cura project writer](https://github.com/Ultimaker/Cura/blob/main/plugins/3MFWriter/ThreeMFWriter.py), [Project-saving guidance](https://community.ultimaker.com/topic/34783-3d-print-coming-out-mesh-like/).
 
-## Check and deliver
+## Verify and record
 
-For a newly exported plate/project, verify settings persistence in the target slicer; reuse that evidence when the project and relevant inputs are unchanged. Check actual setting values and inspect relevant layers: brim coverage and bed clearance; lettering strokes and gaps; fin foundations, interfaces, and supported overhangs. Confirm how custom fins are interpreted as model bodies or modifiers.
+For a newly exported plate/project, verify settings persistence in the target slicer; reuse that evidence when the project and relevant inputs are unchanged. Check actual setting values and inspect relevant layers: brim coverage and bed clearance; lettering strokes and gaps; fin foundations, interfaces, and supported overhangs. Confirm how custom fins are interpreted as model bodies or modifiers. For multicolor layout or waste changes, compare layouts as described in [appearance.md](appearance.md).
 
-When changing multicolor layout or optimizing waste, compare color changes, flushed/tower material, and time estimates across useful layouts. Preserve suitable purge behavior and check appearance/material compatibility for flushing into infill or supports.
-
-Deliver the configured 3MF alongside the CAD master and preview. Record nozzle, material, layer height, walls, infill, supports, brim, and orientation in the project manifest or guide; summarize changed settings in chat. Include brim width/gap, wall-generator mode, plate differences, and waste estimates when applicable. Identify the target slicer and distinguish recommendations from saved settings. Explain any remaining application check or project-generation blocker and the step needed to complete it.
+Record nozzle, material, layer height, walls, infill, supports, brim width/gap, wall-generator mode, orientation, and, when applicable, plate differences and waste estimates in the project manifest or guide. Identify the target slicer and distinguish recommendations from saved settings. Explain any remaining application check or project-generation blocker and the step needed to complete it.

@@ -8,5 +8,3 @@ __pycache__/
 *.3mf
 *.3MF
 *.zip
-validation.json
-presentation_validation.json

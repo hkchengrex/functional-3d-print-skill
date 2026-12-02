@@ -8,11 +8,7 @@ Use for a compact, rigid connection intended for one-time force assembly. The ze
 
 No rated insertion force, strength, cycle life or long-term retention is specified. Evaluate those requirements for the target application.
 
-## Assets
-
-- [Design parameters](../assets/pin-joint/design-parameters.json): mechanical dimensions.
-
-Use the dimensions below and the design parameters to construct native editable features. CAD and slicer outputs stay in the local project, outside the repository.
+Use the dimensions below to construct native editable features.
 
 ## Mechanism and dimensions
 

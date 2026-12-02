@@ -10,17 +10,11 @@ import time
 import zipfile
 from xml.etree import ElementTree as ET
 
+from plate_layout import printable_bounds
+
 
 def read(path):
     return json.loads(Path(path).read_text(encoding='utf-8-sig'))
-
-
-def printable_bounds(m, resolve):
-    """(xmin, xmax, ymin, ymax) of the machine profile's printable area; defaults to 256 mm square."""
-    area = read(resolve(m['bambu']['machine'])).get('printable_area') or []
-    pts = [tuple(float(c) for c in (p.split('x') if isinstance(p, str) else p)) for p in area] or [(0, 0), (256, 256)]
-    xs = [p[0] for p in pts]; ys = [p[1] for p in pts]
-    return min(xs), max(xs), min(ys), max(ys)
 
 
 def write(path, data):
@@ -62,7 +56,7 @@ def run(manifest, force=False):
         for path in outputs:
             path.parent.mkdir(parents=True, exist_ok=True)
         b = m['bambu']
-        inputs = [manifest, source, Path(__file__), Path(__file__).with_name('freecad_export.py'), Path(__file__).with_name('render_preview.py')]
+        inputs = [manifest, source, Path(__file__), *(Path(__file__).with_name(n) for n in ('freecad_export.py', 'plate_layout.py', 'render_preview.py'))]
         inputs += [resolve(b[k]) for k in ('machine', 'process')]
         inputs += [resolve(p) for p in b['filaments']]
         inputs += [resolve(p) for p in m.get('dependencies', [])]

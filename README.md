@@ -1,12 +1,10 @@
 # Functional 3D Print Skill
 
-Turn an idea into a functional 3D print with Codex. Get an **editable FreeCAD model, a 3MF project for your slicer, and clear print settings**.
+Turn an idea into a functional 3D print with Codex or Claude Code. Get an **editable FreeCAD model, a 3MF project for your slicer, and clear print settings**.
 
-Open the FreeCAD file to adjust dimensions yourself, or ask Codex to refine the design.
+Open the FreeCAD file to adjust dimensions yourself, or ask the agent to refine the design.
 
 ## Features
-
-Repository content is limited to reusable instructions, scripts and lightweight design parameters. Keep FreeCAD and 3MF outputs local; do not commit them or force-add ignored binaries. Use descriptive mechanism names rather than approval labels for references.
 
 - Design holders, mounts, enclosures, and multipart assemblies.
 - Account for fit, strength, print orientation, adhesion, and support removal.
@@ -17,18 +15,20 @@ Repository content is limited to reusable instructions, scripts and lightweight 
 - Match validation to the change, with focused checks for small revisions.
 - Reuse scripted FreeCAD and Bambu exports with saved project settings and cached results.
 
-Works with **Bambu Studio, OrcaSlicer, PrusaSlicer, and UltiMaker Cura**. Use your preferred print settings or let Codex suggest them.
+Works with **Bambu Studio, OrcaSlicer, PrusaSlicer, and UltiMaker Cura**. Use your preferred print settings or let the agent suggest them.
 
 ## Install
 
-You'll need Codex, FreeCAD, and your preferred slicer installed.
+You'll need Codex or Claude Code, FreeCAD, and your preferred slicer installed.
 
-Paste this into Codex:
+For Codex, paste this:
 
 ```text
 Use $skill-installer to install the skill from:
 https://github.com/hkchengrex/functional-3d-print-skill/tree/main/skills/freecad-editable-printing
 ```
+
+For Claude Code, clone this repository and copy or link `skills/freecad-editable-printing` into `~/.claude/skills/`.
 
 ## Try it
 
@@ -38,7 +38,7 @@ Use $freecad-editable-printing to design a card holder with
 have 0.4 mm and 0.2 mm nozzles, and print PLA.
 ```
 
-Describe what you want to make and share any dimensions or preferences you know. Codex will ask for important missing details and help you work through the design.
+Describe what you want to make and share any dimensions or preferences you know. The agent will ask for important missing details and help you work through the design.
 
 ## What you get
 
@@ -57,3 +57,7 @@ python skills/freecad-editable-printing/scripts/export_project.py /path/to/print
 The pipeline saves and reopens an editable CAD copy, renders a preview, checks solids and meshes, and creates a native Bambu project with verified settings and filament assignments. Detailed logs stay on disk; successful runs return a short JSON summary. Unchanged inputs and outputs use a cache.
 
 See the [manifest and export guide](skills/freecad-editable-printing/references/export-pipeline.md) for setup, dependencies, supported features, and limitations. Geometry design remains a separate step. The automation supports Bambu projects with one or more plates; other slicers use their native project workflows. CLI checks do not establish desktop preset persistence or physical fit and strength.
+
+## Contributing
+
+The repository holds reusable instructions and scripts only; see [AGENTS.md](AGENTS.md). Keep FreeCAD and 3MF outputs local.
