@@ -77,23 +77,27 @@ def run(manifest, force=False):
         env = dict(os.environ, QT_QPA_PLATFORM='offscreen')
         with (work/'export.log').open('w', encoding='utf-8') as log:
             def command(args):
-                subprocess.run([str(a) for a in args], cwd=work, env=env, stdout=log,
-                               stderr=subprocess.STDOUT, check=True,
-                               timeout=m.get('timeout_seconds', 1800),
-                               creationflags=getattr(subprocess, 'CREATE_NO_WINDOW', 0))
+                code = subprocess.run([str(a) for a in args], cwd=work, env=env, stdout=log,
+                                      stderr=subprocess.STDOUT, timeout=m.get('timeout_seconds', 1800),
+                                      creationflags=getattr(subprocess, 'CREATE_NO_WINDOW', 0)).returncode
+                if code:
+                    hint = ': an object lies partly outside its plate' if code in (-50, 2**32 - 50) else ''
+                    raise RuntimeError(f'{Path(str(args[0])).name} exited with code {code}{hint}')
             stage('freecad')
             command([resolve(m['freecad_python']), Path(__file__).with_name('freecad_export.py'), manifest])
             stage('bambu-export')
             executable = resolve(b['executable'])
             staged = work/'native.3mf'
             staged.unlink(missing_ok=True)
-            args = [executable, '--load-settings', ';'.join(str(resolve(b[k])) for k in ('machine', 'process')),
+            overrides = b.get('process_overrides', {})
+            process = work/'process.effective.json'
+            write(process, {**read(resolve(b['process'])), **overrides})
+            args = [executable, '--load-settings', f"{resolve(b['machine'])};{process}",
                     '--load-filaments', ';'.join(str(resolve(p)) for p in b['filaments']), '--arrange', '0']
             if b.get('slice', True):
                 args += ['--slice', '0']
             command(args + ['--export-3mf', staged, '--export-settings', work/'effective.json', work/'geometry.3mf'])
             stage('verify-settings')
-            overrides = b.get('process_overrides', {})
             patched = work/'patched.tmp'
             with zipfile.ZipFile(staged) as src, zipfile.ZipFile(patched, 'w', zipfile.ZIP_DEFLATED) as dst:
                 settings = json.loads(src.read('Metadata/project_settings.config'))

@@ -28,12 +28,13 @@ For FreeCAD + Bambu, configure once using [export-pipeline.md](references/export
 <python> <skill>/scripts/export_project.py <project>/print-project.json
 ```
 
-The script saves/reopens editable CAD, checks exported solids and closed meshes, renders a preview, creates aligned multipart geometry on one or more plates, exports through Bambu, pins process overrides, and checks CLI-reopened settings/material assignments and per-plate slicing. It logs details to disk and returns one compact JSON result. Unchanged inputs and outputs use a hash cache; `--force` bypasses it. This is packaging validation, not proof of fit, strength, or support removability.
+The script saves/reopens editable CAD, checks exported solids and closed meshes, renders a preview, creates aligned multipart geometry on one or more plates, exports through Bambu, applies and pins process overrides, and checks CLI-reopened settings/material assignments and per-plate slicing. It logs details to disk and returns one compact JSON result. Unchanged inputs and outputs use a hash cache; `--force` bypasses it. This is packaging validation, not proof of fit, strength, or support removability.
 
-Create geometry with project modeling code first; export only after the requested geometry is settled. Do not regenerate an existing model solely to package it. Preserve native editability.
+Create geometry with project modeling code first, following [freecad-scripting.md](references/freecad-scripting.md) for build scripts; export only after the requested geometry is settled. Do not regenerate an existing model solely to package it. Preserve native editability.
 
 ## Load only relevant details
 
+- Writing or debugging a FreeCAD build script: [freecad-scripting.md](references/freecad-scripting.md).
 - Strength, assemblies, adhesion, support removal, or test pieces: [mechanical-design.md](references/mechanical-design.md).
 - One-time sliding joint with a latch: [sliding-latch.md](references/sliding-latch.md). Rigid force-assembled pin joint: [transverse-pin.md](references/transverse-pin.md). Worked PLA starting points, not defaults.
 - Text, fine detail, or multicolor changes: [appearance.md](references/appearance.md).

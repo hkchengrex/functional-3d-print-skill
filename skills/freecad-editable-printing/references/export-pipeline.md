@@ -37,18 +37,32 @@ Paths are absolute or relative to the manifest. Configure once and reuse. This i
     "process": "profiles/process.json",
     "filaments": ["profiles/filament.json"],
     "process_overrides": {"wall_loops": "4"},
-    "expected_settings": {"nozzle_diameter": ["0.4"]},
+    "expected_settings": {"nozzle_diameter": ["0.4"], "curr_bed_type": "Textured PEI Plate"},
     "slice": true,
     "forbidden_features": []
   }
 }
 ```
 
-Use complete compatible resolved profiles from the installed slicer. `process_overrides` specifies intentional process changes and exact serialized values (often strings); these must already match the process profile. They are verified and registered in `different_settings_to_system`. `expected_settings` verifies additional CLI-reopened values. Preserve filament/printer override markers from native export.
+The exporter ignores keys it does not use, so the manifest is also the project record. Where they apply, use `material` (filament and colour assumptions), `orientation` (how the parts lie on each plate, supports), `editing` (how to change and rebuild the model), `not_verified` (open physical checks), `guide` (path to the print and assembly guide) and `dependencies`. The export command is the same for every project and needs no entry.
+
+## Profiles and overrides
+
+The CLI needs complete profiles. Create them once per project from the installed slicer's system presets:
+
+```text
+python <skill>/scripts/resolve_bambu_profiles.py --machine "<printer preset>" --process "<process preset>" --filament "<filament preset>" --bed-type "<plate name>" --out <project>/work/inputs
+```
+
+Repeat `--filament` for each slot; `--colour #RRGGBB` sets slot colours in order. The script follows each preset's `inherits` chain and merges its `include` templates, which hold the start, end and filament-change G-code; a profile without them slices with a generic start sequence. Without `--bed-type` the slice uses the slicer's default plate and its bed temperature. Pin `curr_bed_type` in `expected_settings`, and after the first export of a project check the sliced G-code for the printer's own start sequence and the intended bed temperature. The export checks do not cover either.
+
+`process_overrides` holds the project's intentional process changes as exact serialized values (usually strings). The exporter applies them on top of the process profile, verifies them in the exported project and registers them in `different_settings_to_system`. Change walls, infill and similar settings here and leave the resolved profile as generated. When the user has changed settings in the slicer and saved the project, copy those values from its `Metadata/project_settings.config` into the overrides before exporting again; otherwise the export replaces them. `expected_settings` verifies additional CLI-reopened values. Preserve filament/printer override markers from native export.
+
+## Parts and plates
 
 Each object is a print assembly; its parts share alignment and use one-based filament slots. Part names must be unique. Transforms follow 3MF's 12-number convention: output x = x*t0+y*t3+z*t6+t9 (similarly y/z). Use rigid rotations/translations, with part minimum z >= 0; assembly `position` supplies bed x/y translation within its plate. Upper accents may begin above z=0.
 
-An object may carry a one-based `plate`; objects without it share plate 1. Number plates from 1 without gaps. Use separate plates for parts that cannot share a bed or that print at different times. The exporter writes the plate assignments into the project metadata and places each plate where the slicer lays it out, so the native project opens with the same plates and every plate is sliced. The slicer fills a grid of ceil(sqrt(plate count)) columns along +x, then continues on rows along -y, spaced 1.2 times the printable width and depth (override with `bambu.plate_stride` and `bambu.plate_stride_y`). Object positions must stay inside the printable area of their plate; the exporter checks this from the sliced layout. Inspect the final layout and relevant paths.
+An object may carry a one-based `plate`; objects without it share plate 1. Number plates from 1 without gaps. Use separate plates for parts that cannot share a bed or that print at different times. Assign plates explicitly; the slicer's own arrangement (`--arrange 1`) moves objects between plates and may rotate them. The exporter writes the plate assignments into the project metadata and places each plate where the slicer lays it out, so the native project opens with the same plates and every plate is sliced. The slicer fills a grid of ceil(sqrt(plate count)) columns along +x, then continues on rows along -y, spaced 1.2 times the printable width and depth (override with `bambu.plate_stride` and `bambu.plate_stride_y`). Object positions must stay inside the printable area of their plate; the exporter checks this from the sliced layout. A slicer exit code of -50 means an object lies partly outside its plate: check its `plate` and `position`. Inspect the final layout and relevant paths.
 
 Optional `mesh_deflection` defaults to 0.015 mm; `timeout_seconds` to 1800 per subprocess. `dependencies` adds files to cache invalidation. `presentation` controls output CAD visibility/colors and the software-rendered axonometric preview, not print orientation. `preserve_objects` checks existence only. `design_intent` guides the agent; visual review establishes actual appearance preservation.
 

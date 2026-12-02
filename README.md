@@ -14,6 +14,7 @@ Open the FreeCAD file to adjust dimensions yourself, or ask the agent to refine 
 - Preview important styling, fonts, and color choices before the design is finalized.
 - Match validation to the change, with focused checks for small revisions.
 - Reuse scripted FreeCAD and Bambu exports with saved project settings and cached results.
+- Build complete Bambu CLI profiles from the installed system presets.
 
 Works with **Bambu Studio, OrcaSlicer, PrusaSlicer, and UltiMaker Cura**. Use your preferred print settings or let the agent suggest them.
 
