@@ -37,6 +37,7 @@ Create geometry with project modeling code first, following [freecad-scripting.m
 - Writing or debugging a FreeCAD build script: [freecad-scripting.md](references/freecad-scripting.md).
 - Strength, assemblies, adhesion, support removal, or test pieces: [mechanical-design.md](references/mechanical-design.md).
 - One-time sliding joint with a latch: [sliding-latch.md](references/sliding-latch.md). Rigid force-assembled pin joint: [transverse-pin.md](references/transverse-pin.md). Worked PLA starting points, not defaults.
+- Showing a multipart model in the browser, or writing its assembly steps: [assembly-viewer.md](references/assembly-viewer.md).
 - Text, fine detail, or multicolor changes: [appearance.md](references/appearance.md).
 - Choosing print settings, first slicer setup, another slicer, or persistence troubleshooting: matching section of [slicer-projects.md](references/slicer-projects.md).
 
